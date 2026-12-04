@@ -251,3 +251,52 @@ h2 {
     max-height: 90dvh;
   }
 }
+
+/* 告警接续查询单工作流 */
+.workflow-wrap {
+  margin-top: 24px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+.flow-title { margin: 0 0 4px; font-size: 18px; }
+.flow-hint { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.flow-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  background: #f7faf7;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+.flow-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.flow-field input {
+  font: inherit;
+  border: 1px solid #9eafa4;
+  border-radius: 6px;
+  padding: 8px;
+  min-width: 150px;
+}
+.flow-buttons { display: flex; gap: 8px; }
+.flow-message { font-size: 13px; padding: 8px 10px; border-radius: 6px; background: #eef5ee; }
+.flow-message.error { background: #fdecec; color: #b42318; }
+.locate-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 14px 0;
+  background: #fcfdfc;
+}
+.locate-card header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.locate-trigger { font-size: 13px; margin: 4px 0; }
+.locate-flag { font-size: 12px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.locate-flag.bad { background: #fdecec; color: #b42318; }
+.locate-flag.ok { background: #e6f4ea; color: #1d6f42; }
+.hb-list { margin: 6px 0 0; padding-left: 18px; font-size: 12px; color: var(--muted); }
+.hb-list code { color: #192e27; }
+.sub-title { margin: 18px 0 8px; font-size: 15px; }
+.muted { color: var(--muted); }
+.workflow-wrap code { font-family: "IBM Plex Mono", monospace; font-size: 12px; }

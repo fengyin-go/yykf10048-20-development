@@ -68,3 +68,75 @@ export async function loadOverview(): Promise<OverviewResult> {
   if (!response.ok) throw new Error('运营概览读取失败')
   return await response.json()
 }
+
+// ---- 告警接续查询单专属流程 ---------------------------------------------
+
+export type LocateResult = {
+  worker: string
+  task: string
+  interval: [string, string]
+  is_orphan: boolean
+  recovered: boolean
+  trigger_heartbeat: EntryRow | null
+  heartbeats: EntryRow[]
+}
+
+export type DispatchableItem = {
+  查询单号: string
+  执行器编号: string
+  孤立任务: string
+  通知编号: string
+  仍可派人: boolean
+}
+
+async function postJson(path: string, body: Record<string, unknown>): Promise<ActionResult> {
+  const response = await request(path, { method: 'POST', body: JSON.stringify(body) })
+  return await response.json()
+}
+
+export async function locateOrphan(
+  worker: string,
+  task: string,
+  start: string,
+  end: string,
+): Promise<LocateResult> {
+  const query = new URLSearchParams({ worker, task, start, end })
+  const response = await request(`/api/handoff/locate?${query}`)
+  if (!response.ok) throw new Error('孤立任务定位失败')
+  return await response.json()
+}
+
+export function createHandoff(
+  worker: string,
+  task: string,
+  start: string,
+  end: string,
+  owner = '',
+): Promise<ActionResult> {
+  return postJson('/api/handoff/query', { worker, task, start, end, owner })
+}
+
+export function issueHandoffNotification(handoffId: number, receiver: string): Promise<ActionResult> {
+  return postJson(`/api/handoff/${handoffId}/notify`, { receiver })
+}
+
+export function syncHandoffRecovery(
+  handoffId: number,
+  task: string,
+  recoveryTime: string,
+): Promise<ActionResult> {
+  return postJson(`/api/handoff/${handoffId}/recovery`, { task, recovery_time: recoveryTime })
+}
+
+export function submitNotifyReceipt(notifyId: number, accepted: boolean): Promise<ActionResult> {
+  return postJson(`/api/notify/${notifyId}/receipt`, { accepted })
+}
+
+export async function loadDispatchable(worker = ''): Promise<DispatchableItem[]> {
+  const query = new URLSearchParams()
+  if (worker) query.set('worker', worker)
+  const response = await request(`/api/handoff/dispatchable?${query}`)
+  if (!response.ok) throw new Error('可派人任务读取失败')
+  const result = await response.json()
+  return result.items as DispatchableItem[]
+}

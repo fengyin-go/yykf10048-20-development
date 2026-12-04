@@ -22,7 +22,7 @@ class WorkerService(BaseModuleService):
     ENTITY = "执行器"
     OPERATION_TERM = "状态确认"
     ACTION_HOLD = None
-    LIST_FIELDS = ["执行器编号", "运行状态", "当前任务", "上次心跳", "负责人", "附注"]
+    LIST_FIELDS = ["执行器编号", "运行状态", "当前任务", "上次心跳", "接手任务", "待办通知编号", "接续查询单号", "最近领取结果", "负责人", "附注"]
     REQUIRED_FIELDS = ["执行器编号", "运行状态", "当前任务"]
     STATUS_ORDER = ["草稿", "待确认", "已确认", "已撤回"]
     ACTION_RULES = {"状态确认": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"}

@@ -70,6 +70,10 @@
       </tbody>
     </table></div>
 
+    <div v-if="meta.workflow === 'handoff'" class="workflow-wrap">
+      <HandoffWorkflow />
+    </div>
+
     <div v-if="showCreate" class="modal-backdrop" data-testid="create-modal">
       <form class="modal" @submit.prevent="submitCreate">
         <h3>登记{{ meta.entity }}</h3>
@@ -96,6 +100,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 
+import HandoffWorkflow from '@/components/HandoffWorkflow.vue'
 import {
   createEntry,
   downloadEntries,
